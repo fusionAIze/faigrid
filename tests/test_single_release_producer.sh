@@ -13,7 +13,7 @@
 #      mirror.yml is push-only and the release producer is the ops-engine
 #      workflow `.forgejo/workflows/forgejo-release.yml`.
 #   3. The Forgejo producer exists and carries ops-engine's two-job shape: a
-#      `gate` job and a `release` job with `needs: gate`, pinned to v3.4.2 and
+#      `gate` job and a `release` job with `needs: gate`, pinned to v3.8.1 and
 #      reading the committed `.ops.yaml` / `.release-title-prefix`.
 #   4. The Homebrew tap dispatch is post-mirror distribution: notify-tap.yml
 #      triggers on the push of a `v*` tag (what mirror.yml copies from Forgejo),
@@ -83,14 +83,14 @@ fi
 if grep -q '^\s*needs:\s*gate' "$FP_WORKFLOW"; then
     pass "release job carries 'needs: gate' (a failing gate stops publication)"
 else
-    fail "release job does not depend on gate (3.4.2's two-job split missing)"
+    fail "release job does not depend on gate (3.8.1's two-job split missing)"
 fi
 
-# --- 7. the producer is pinned to ops-engine v3.4.2 --------------------------
-if grep -q 'v3\.4\.2' "$FP_WORKFLOW"; then
-    pass "producer pins ops-engine v3.4.2"
+# --- 7. the producer is pinned to ops-engine v3.8.1 --------------------------
+if grep -q 'v3\.8\.1' "$FP_WORKFLOW"; then
+    pass "producer pins ops-engine v3.8.1"
 else
-    fail "producer does not pin ops-engine v3.4.2"
+    fail "producer does not pin ops-engine v3.8.1"
 fi
 
 # --- 8. the tap dispatch is wired to the mirrored tag push ------------------

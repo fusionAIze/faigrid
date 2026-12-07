@@ -170,7 +170,7 @@ jobs:
       # mirrored, so this needs no credential — the same fetch the version gate
       # in mirror.yml already uses.
       #
-      # Pinned to the v3.7.4 tag, the version the release job installs. Since
+      # Pinned to the v3.8.1 tag, the version the release job installs. Since
       # OE-007 the gate script carries no copy of the ticket check: it loads
       # `check_release_notes_audience` from
       # `src/ops_engine/modules/release_gates.py` by a path relative to its own
@@ -183,7 +183,7 @@ jobs:
           set -euo pipefail
           GATE_ROOT="$RUNNER_TEMP/ops-engine-gate"
           mkdir -p "$GATE_ROOT/scripts" "$GATE_ROOT/src/ops_engine/modules"
-          BASE="https://raw.githubusercontent.com/LangeVC/ops-engine/v3.7.4"
+          BASE="https://raw.githubusercontent.com/LangeVC/ops-engine/v3.8.1"
           curl -fsSL "$BASE/scripts/release_notes_audience_gate.py" \
             -o "$GATE_ROOT/scripts/release_notes_audience_gate.py"
           curl -fsSL "$BASE/src/ops_engine/modules/release_gates.py" \
@@ -485,7 +485,7 @@ jobs:
           mkdir -p release-assets
 
           # ------------------------------------------------------------------
-          # The engine: the 3.7.4 wheel, pinned by VERSION and by CONTENT HASH.
+          # The engine: the 3.8.1 wheel, pinned by VERSION and by CONTENT HASH.
           #
           # The former VCS install is gone. A VCS install resolves to whatever
           # the tag pointed at when the runner fetched it, so the engine was
@@ -494,9 +494,9 @@ jobs:
           # truncated, redirected or substituted download is named here, never
           # trusted.
           # ------------------------------------------------------------------
-          WHEEL_FILE="$(mktemp -d)/ops_engine-3.7.4-py3-none-any.whl"
-          WHEEL_URL="https://github.com/LangeVC/ops-engine/releases/download/v3.7.4/ops_engine-3.7.4-py3-none-any.whl"
-          WHEEL_SHA256="bd8aef500bd61a5cc8325b0997cbb4147822c296e7fabe5a1d62da779076ddc2"
+          WHEEL_FILE="$(mktemp -d)/ops_engine-3.8.1-py3-none-any.whl"
+          WHEEL_URL="https://github.com/LangeVC/ops-engine/releases/download/v3.8.1/ops_engine-3.8.1-py3-none-any.whl"
+          WHEEL_SHA256="d7218508317d069c59b26ebf22b0c7442486ad4ee485c8a4e8da4ca6f48121e5"
           curl -fsSL "$WHEEL_URL" -o "$WHEEL_FILE"
           python3 - "$WHEEL_FILE" "$WHEEL_SHA256" <<'WHEEL_DIGEST_PY'
           import hashlib
@@ -529,7 +529,7 @@ jobs:
           import importlib.metadata as md
           import sys
 
-          REQUIRED = "3.7.4"
+          REQUIRED = "3.8.1"
           got = md.version("ops-engine")
           if got != REQUIRED:
               sys.stderr.write(
